@@ -49,7 +49,7 @@ Les formulaires de contact et de QSL utilisent le service gratuit [FormSubmit](h
 > Si vous changez d'adresse e-mail plus tard, il faudra refaire cette activation.
 
 ### 6. Activer le tableau de propagation (bandes ouvertes)
-Le site peut afficher les conditions HF (jour/nuit) ainsi que les indices SFI, SSN, A, K et X-ray, aux couleurs du thème, **sans aucun appel vers un autre site depuis le navigateur des visiteurs**. Un fichier `propagation.json` est mis à jour toutes les heures par GitHub Actions, à partir des données publiques de [N0NBH (hamqsl.com)](https://www.hamqsl.com/solar.html) et du [NOAA SWPC](https://www.swpc.noaa.gov/).
+Le site peut afficher les conditions HF (jour/nuit) ainsi que les indices SFI, SSN, A, K et X-ray, aux couleurs du thème. Les indices (SFI, SSN, A, K, X-ray) sont chargés **en direct par le navigateur du visiteur** depuis le NOAA SWPC (`services.swpc.noaa.gov`, sans cookie ; l'adresse IP du visiteur est donc transmise à ce service, ce que `mentions-legales.html` indique). Un fichier `propagation.json`, hébergé sur votre site, fournit les conditions par bande (jour/nuit) et sert de repli ; il est mis à jour par GitHub Actions, à partir des données publiques de [N0NBH (hamqsl.com)](https://www.hamqsl.com/solar.html) et du [NOAA SWPC](https://www.swpc.noaa.gov/).
 
 1. Dans votre dépôt : **Settings → Actions → General**.
 2. Sous *Workflow permissions*, choisissez **Read and write permissions**, puis **Save**. Sans cela, le workflow ne pourra pas enregistrer le fichier.
@@ -70,7 +70,7 @@ Sans cette activation, le tableau affiche simplement « Données indisponibles �
 5. Mettez `SITE_URL` et `DOMAIN` à jour dans `config.js`, ainsi que l'URL dans `robots.txt` et `sitemap.xml`.
 
 ### 8. Adapter les mentions légales ⚠️
-Ouvrez `mentions-legales.html` et **relisez-le entièrement** : vous devenez l'éditeur et le responsable du traitement des données (RGPD). Vérifiez le pays, les services utilisés (FormSubmit, PayPal, Open-Meteo, et le tableau de propagation alimenté par N0NBH / NOAA via GitHub Actions), la source des données du relais (on0.be) et retirez ce qui ne vous concerne pas. Ce modèle n'est pas un avis juridique.
+Ouvrez `mentions-legales.html` et **relisez-le entièrement** : vous devenez l'éditeur et le responsable du traitement des données (RGPD). Vérifiez le pays, les services utilisés (FormSubmit, PayPal, Open-Meteo, et le tableau de propagation : NOAA SWPC en direct depuis le navigateur du visiteur, et N0NBH / NOAA via GitHub Actions), la source des données du relais (on0.be) et retirez ce qui ne vous concerne pas. Ce modèle n'est pas un avis juridique.
 
 ---
 
@@ -78,7 +78,7 @@ Ouvrez `mentions-legales.html` et **relisez-le entièrement** : vous devenez l'�
 - **Pas de photo** incluse ; si vous en ajoutez, utilisez uniquement vos propres images.
 - La langue choisie par le visiteur est mémorisée en `localStorage` (pas de cookie).
 - La température interroge le service public Open-Meteo : ce n'est pas un traceur, mais l'adresse IP du visiteur lui est techniquement transmise. Pour désactiver cette fonction, mettez `WX_LABEL: ""`.
-- Le tableau de propagation ne contacte aucun tiers depuis le navigateur : il lit `propagation.json` sur ce site. Voir la section 6 pour activer la mise à jour horaire.
+- Le tableau de propagation lit `propagation.json` sur ce site (conditions par bande) et charge les indices solaires en direct depuis le NOAA SWPC (le navigateur du visiteur contacte `services.swpc.noaa.gov`, sans cookie). Voir la section 6 pour activer la mise à jour.
 - En tapant **CQ** au clavier (hors d'un champ de formulaire), la surprise s'affiche puis la page descend vers le formulaire QSL. Le code Konami (↑ ↑ ↓ ↓ ← → ← → B A) n'affiche que la surprise.
 - L'émission sur les bandes amateurs reste soumise à votre licence (IBPT en Belgique).
 - Langue : textes FR dans le HTML, traduction EN dans les attributs `data-en="..."`.

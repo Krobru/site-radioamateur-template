@@ -1,4 +1,4 @@
-/* Tableau de propagation HF — thème du site, aucun appel tiers depuis le navigateur. */
+/* Tableau de propagation HF — thème du site. Indices : NOAA SWPC en direct (voir propagation.js). */
 
 #propagation.prop-panel{
   margin-top:36px;
