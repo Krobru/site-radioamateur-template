@@ -3,7 +3,7 @@
 Modèle de site personnel pour radioamateur ou club, issu du site de **ON5EE** (https://on5ee.be).
 Gratuit, sans publicité, **sans traceur ni cookie**, sans base de données, sans photo. Hébergement gratuit sur **GitHub Pages**.
 
-Contenu : page d'accueil façon transceiver rétro (VFO, S-mètre, PTT CW, easter egg « CQ » qui ouvre le formulaire QSL), bascule **FR/EN** (français par défaut), station, relais, outils (locator, Morse), liens **WebSDR**, température au QTH (Open-Meteo, d'après le locator), tableau des **bandes HF ouvertes** (sans requête tierce depuis le navigateur), **carte QSL interactive + demande d'e-QSL** avec confirmation automatique bilingue, formulaire de contact, bouton de don PayPal, mentions légales, articles APRS et packet radio.
+Contenu : design moderne « IA / console SDR » bleu sur noir, avec un fin liseré dégradé jaune-vert fluo → bleu électrique ; bandeau d'accueil avec votre indicatif en dégradé et une barre de télémétrie en direct (heures UTC et locale, température au QTH, soleil et ligne grise), easter egg « CQ » qui ouvre le formulaire QSL ; bascule **FR/EN** (français par défaut), station, relais, outils (locator, Morse), liens **WebSDR**, température au QTH (Open-Meteo, d'après le locator), tableau des **bandes HF ouvertes** (sans requête tierce depuis le navigateur), **carte QSL interactive + demande d'e-QSL** avec confirmation automatique bilingue, formulaire de contact, bouton de don PayPal, mentions légales, articles APRS et packet radio.
 
 > Toutes vos informations se trouvent dans **un seul fichier : `config.js`**. Pas besoin de savoir coder.
 
@@ -72,6 +72,23 @@ Sans cette activation, le tableau affiche simplement « Données indisponibles �
 ### 8. Adapter les mentions légales ⚠️
 Ouvrez `mentions-legales.html` et **relisez-le entièrement** : vous devenez l'éditeur et le responsable du traitement des données (RGPD). Vérifiez le pays, les services utilisés (FormSubmit, PayPal, Open-Meteo, et le tableau de propagation : NOAA SWPC en direct depuis le navigateur du visiteur, et N0NBH / NOAA via GitHub Actions), la source des données du relais (on0.be) et retirez ce qui ne vous concerne pas. Ce modèle n'est pas un avis juridique.
 
+### 9. (Facultatif) Personnaliser le design
+Le site utilise un design sombre « IA / console SDR », bleu sur noir : fond noir profond avec une grille de points discrète, cartes à bordures fines, et un fin **liseré dégradé du jaune-vert fluo au bleu électrique** (en haut de la page, sur la barre de télémétrie, le panneau de propagation, les numéros de section et le survol des cartes). L'**indicatif** du bandeau d'accueil est lui aussi en dégradé jaune fluo → cyan → bleu électrique.
+
+Les couleurs sont définies dans `style.css`, dans les blocs `:root` en tête de fichier et dans la partie « REDESIGN 2026 » plus bas :
+- `--acc` : bleu principal (liens, boutons) ;
+- `--acc2` : cyan (accents, valeurs de télémétrie) ;
+- `--neon` : jaune-vert fluo du liseré.
+
+Ouvrez `style.css` avec ✏️, cherchez ces variables, changez les codes couleur, puis **Commit changes**. Le liseré dégradé lui-même est défini par les variables `--trim` et `--trim-fade` (dans `style.css`, partie « LISERÉ DÉGRADÉ ») ; le dégradé de l'indicatif est dans `fun.css`, partie « Indicatif … dégradé ». Gardez un contraste suffisant entre le texte et le fond noir.
+
+**Bandeau d'accueil et barre de télémétrie.** L'ancien transceiver virtuel (VFO, S-mètre, PTT) a été retiré. À sa place, le bandeau affiche une pastille de statut (indicatif · QRV · locator · région), l'indicatif en grand, une courte présentation, puis une barre de télémétrie :
+- heure **UTC** et heure **locale** (heure belge, `Europe/Brussels`) ;
+- **température** au centre de votre locator, fournie par Open-Meteo ; le nom affiché vient de `WX_LABEL` dans `config.js` (`""` pour masquer la température) ;
+- **soleil** : jour, ligne grise ou nuit, hauteur du soleil calculée pour votre locator, heures de lever et de coucher en UTC.
+
+La région affichée dans la pastille vient de `REGION_FR` / `REGION_EN`, et l'ancien indicatif de `EXCALL` (pour retirer la mention « ex-… », supprimez le `<span class="hx-ex"…>` dans `index.html`). Les trois boutons mènent au contact, au relais et à la station.
+
 ---
 
 ## Bon à savoir
@@ -90,4 +107,4 @@ Les textes des articles sont fournis tels quels ; vérifiez-les et adaptez-les.
 ---
 
 ## English (short)
-Free ham radio website template (FR/EN, no trackers/cookies). Click **Use this template**, edit **`config.js`** on github.com, enable **Settings → Pages** (branch `main`, root), send one message through the form and confirm FormSubmit’s **Activate Form** e-mail. For the HF band-conditions panel, set **Settings → Actions → General** to **Read and write permissions**, then run the **Update HF propagation** workflow once. QSL visitors who leave an e-mail receive a bilingual automatic confirmation built from your name, callsign and site URL. Optional: add a custom domain (A records to GitHub Pages IPs, `www` CNAME) and update `robots.txt` / `sitemap.xml`. **Review the legal notice** (`mentions-legales.html`). MIT licence — please keep the “template by ON5EE” credit.
+Free ham radio website template (FR/EN, no trackers/cookies), with a modern blue-on-black “AI / SDR console” design, a thin neon yellow-green → electric blue trim and a gradient callsign above a live telemetry bar (UTC/local time, QTH temperature, sun). Colours can be tweaked through the CSS variables `--acc`, `--acc2` and `--neon` in `style.css`. Click **Use this template**, edit **`config.js`** on github.com, enable **Settings → Pages** (branch `main`, root), send one message through the form and confirm FormSubmit’s **Activate Form** e-mail. For the HF band-conditions panel, set **Settings → Actions → General** to **Read and write permissions**, then run the **Update HF propagation** workflow once. QSL visitors who leave an e-mail receive a bilingual automatic confirmation built from your name, callsign and site URL. Optional: add a custom domain (A records to GitHub Pages IPs, `www` CNAME) and update `robots.txt` / `sitemap.xml`. **Review the legal notice** (`mentions-legales.html`). MIT licence — please keep the “template by ON5EE” credit.

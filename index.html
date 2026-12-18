@@ -35,58 +35,31 @@
   </ul></nav>
 </div></header>
 
-<div class="hero fun" id="top">
+<div class="hero fun hero-x" id="top">
   <canvas id="scope" aria-hidden="true"></canvas>
   <div class="wrap">
-    <div class="rig" role="group" aria-label="Transceiver virtuel {{CALL}}" data-en-aria-label="{{CALL}} virtual transceiver">
-      <div class="rig-top">
-        <span class="rig-brand">{{CALL}} <em>· QRV · {{LOCATOR}}</em></span>
-        <span class="leds"><span class="led2 rx" id="ledrx" aria-hidden="true"></span><b>RX</b><span class="led2 tx" id="ledtx" aria-hidden="true"></span><b>TX</b></span>
+    <div class="hx">
+      <p class="hx-status"><span class="hx-dot" aria-hidden="true"></span><span>{{CALL}}</span><i aria-hidden="true">·</i><span>QRV</span><i aria-hidden="true">·</i><span>{{LOCATOR}}</span><i aria-hidden="true">·</i><span data-en="{{REGION_EN}}">{{REGION_FR}}</span></p>
+      <h1 class="hx-title">{{CALL}}</h1>
+      <p class="hx-sub"><span data-en="Belgian amateur radio station · {{REP_CALL}} repeater sysop">Station radioamateur belge · Sysop du relais {{REP_CALL}}</span> <span class="hx-ex" data-en="formerly {{EXCALL}}">ex-{{EXCALL}}</span></p>
+
+      <div class="hx-tele" role="group" aria-label="Horloges, météo et soleil" data-en-aria-label="Clocks, weather and sun">
+        <div class="hx-cell"><small>UTC</small><b class="hx-val" id="utc">--:--:--</b></div>
+        <div class="hx-cell"><small data-en="BE · local time">BE · heure locale</small><b class="hx-val" id="local">--:--:--</b></div>
+        <div class="hx-cell wx" title="Température actuelle : {{WX_LABEL}} (Open-Meteo)" data-en-title="Current temperature: {{WX_LABEL}} (Open-Meteo)"><small data-en="{{WX_LABEL}} · weather">{{WX_LABEL}} · météo</small><b class="hx-val" id="wxtemp">—</b></div>
+        <div class="hx-cell hx-sun daynight" title="Hauteur du soleil calculée pour {{LOCATOR}}" data-en-title="Sun elevation computed for {{LOCATOR}}"><small data-en="Sun · {{LOCATOR}}">Soleil · {{LOCATOR}}</small><b class="hx-sunstate" id="sunstate">…</b><span class="bar" aria-hidden="true"><i id="sunmark"></i></span><small class="hx-suntimes" id="suntimes"></small></div>
       </div>
-      <div class="rig-body">
-        <div class="smeter" aria-hidden="true">
-          <svg viewBox="0 0 200 120"><defs><linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#4da3ff"/><stop offset=".7" stop-color="#00c2ff"/><stop offset="1" stop-color="#ff5468"/></linearGradient></defs>
-            <path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="url(#sg)" stroke-width="6" stroke-linecap="round"/>
-            <g class="ticks" font-family="ui-monospace,monospace" font-size="10" fill="#9fb3d1" text-anchor="middle"><text x="22" y="86">1</text><text x="44" y="52">3</text><text x="75" y="32">5</text><text x="110" y="26">7</text><text x="142" y="36">9</text><text x="170" y="62">+20</text></g>
-            <line id="needle" x1="100" y1="100" x2="100" y2="28" stroke="#e6efff" stroke-width="2.5" stroke-linecap="round"/>
-            <circle cx="100" cy="100" r="6" fill="#4da3ff"/>
-          </svg>
-          <div class="smlabel">S-METER</div>
-        </div>
-        <div class="lcd" aria-live="polite">
-          <div class="lcd-row1"><span class="band" id="lcdband">20m</span><span class="mode">FM · USB</span></div>
-          <div class="lcd-freq" id="lcdfreq">14.200.00</div>
-          <div class="lcd-call">{{CALL}}</div>
-          <div class="lcd-ex" data-en="formerly {{EXCALL}}">ex-{{EXCALL}}</div>
-          <div class="lcd-msg" id="lcdmsg">…</div>
-          <a class="lcd-go" id="lcdgo" href="#qsl">→</a>
-          <div class="lcd-clocks">
-            <span>UTC <b id="utc">--:--:--</b></span>
-            <span><i data-en="BE">BE</i> <b id="local">--:--:--</b></span>
-            <span class="wx" title="Température actuelle à {{WX_LABEL}} (Open-Meteo)" data-en-title="Current temperature in {{WX_LABEL}} (Open-Meteo)">{{WX_LABEL}} <b id="wxtemp">—</b></span>
-            <span class="daynight" title="Hauteur du soleil calculée pour {{LOCATOR}}" data-en-title="Sun elevation computed for {{LOCATOR}}"><b id="sunstate">…</b><span class="bar" aria-hidden="true"><i id="sunmark"></i></span><small id="suntimes"></small></span>
-          </div>
-        </div>
-        <div class="controls">
-          <div class="vfo" id="vfo" role="slider" tabindex="0" aria-label="Bouton VFO : tourner pour changer de bande" data-en-aria-label="VFO knob: turn to change band" aria-valuemin="0" aria-valuemax="7" aria-valuenow="3" aria-valuetext="20m">
-            <div class="vfo-dial" id="vfodial"><span class="dimple"></span></div>
-          </div>
-          <div class="vfo-hint small" data-en="Drag, scroll or ← → keys">Glissez, molette ou touches ← →</div>
-          <div class="rig-btns">
-            <button class="rigbtn ptt" id="ptt" type="button" aria-label="PTT : jouer CQ en Morse" data-en-aria-label="PTT: play CQ in Morse">PTT</button>
-            <button class="rigbtn" id="noise" type="button" aria-pressed="false" data-en="NOISE">BRUIT</button>
-          </div>
-        </div>
+
+      <div class="btns hx-cta">
+        <a class="btn" href="#contact" data-en="Contact me →">Me contacter →</a>
+        <a class="btn ghost" href="#relais" data-en="The {{REP_CALL}} repeater">Le relais {{REP_CALL}}</a>
+        <a class="btn ghost" href="#station" data-en="Station &amp; bands">Station &amp; bandes</a>
       </div>
     </div>
-    <div class="btns" style="margin-top:26px">
-      <a class="btn" href="#contact" data-en="✉ Contact me">✉ Me contacter</a>
-      <a class="btn ghost" href="#relais" data-en="📡 The {{REP_CALL}} repeater">📡 Le relais {{REP_CALL}}</a>
-    </div>
-    <p class="small egg-hint" data-en="Psst… type <b>CQ</b> on your keyboard 😉">Psst… tapez <b>CQ</b> au clavier 😉</p>
   </div>
 </div>
 
+<main id="main">
 <main id="main">
 <section id="apropos"><div class="wrap">
   <h2 class="reveal"><span class="n">01 /</span><span data-en="About">À propos</span></h2>

@@ -55,3 +55,26 @@
   .prop-pill{min-width:6.2em;padding:4px 8px;font-size:.75rem}
   .prop-updated{white-space:normal}
 }
+
+/* ---- Redesign 2026 : panneau console ---- */
+#propagation.prop-panel{
+  position:relative;overflow:hidden;border-radius:18px;border-color:rgba(130,170,255,.16);
+  background:
+    radial-gradient(600px 200px at 100% 0%,rgba(59,130,246,.14),transparent 60%),
+    radial-gradient(420px 180px at 0% 100%,rgba(0,212,255,.06),transparent 55%),
+    linear-gradient(180deg,rgba(12,19,34,.85),rgba(6,10,19,.9));
+  box-shadow:inset 0 1px 0 rgba(180,215,255,.12),0 24px 60px -30px rgba(0,0,0,.9);
+}
+#propagation.prop-panel::before{content:"";position:absolute;left:6%;right:6%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(0,212,255,.7),transparent)}
+.prop-head h3{display:flex;align-items:center;gap:10px;letter-spacing:-.015em;font-weight:700}
+.prop-head h3::before{content:"";width:8px;height:8px;border-radius:50%;background:#2ee59d;box-shadow:0 0 10px #2ee59d;flex:0 0 auto}
+.prop-updated{font-size:.74rem;letter-spacing:.08em;padding:4px 10px;border-radius:999px;border:1px solid rgba(0,212,255,.22);background:rgba(0,212,255,.05)}
+.prop-table thead th{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em}
+.prop-table tbody tr:hover th,.prop-table tbody tr:hover td{background:rgba(77,163,255,.035)}
+.prop-pill{border-radius:7px;font-size:.76rem;letter-spacing:.06em}
+.prop-idx div{border-radius:12px;background:linear-gradient(180deg,rgba(77,163,255,.08),rgba(3,6,12,.5));border-color:rgba(130,170,255,.14);box-shadow:inset 0 1px 0 rgba(180,215,255,.08)}
+.prop-idx small{font-size:.64rem;letter-spacing:.16em}
+.prop-idx b{color:#8fe6ff;text-shadow:0 0 14px rgba(0,212,255,.35)}
+
+/* ---- Liseré dégradé jaune fluo → bleu électrique ---- */
+#propagation.prop-panel::before{left:0;right:0;height:2px;background:var(--trim,linear-gradient(90deg,#d8ff00,#6bff5e 28%,#00d4ff 68%,#2f7bff));box-shadow:0 0 10px rgba(120,220,120,.22)}

@@ -34,3 +34,13 @@
 .article .note{border-left:4px solid #4da3ff;background:rgba(47,123,255,.1);padding:.8rem 1rem;border-radius:10px}
 .article table{border-collapse:collapse;width:100%;margin:1rem 0}.article td,.article th{border-bottom:1px solid rgba(77,163,255,.2);padding:.5rem;text-align:left;vertical-align:top}
 @media (prefers-reduced-motion:reduce){.draw{stroke-dashoffset:0!important}.ring{opacity:.5;transform:scale(.7)}}
+
+/* ---- Redesign 2026 ---- */
+#waterfall{border-radius:14px;border-color:rgba(130,170,255,.18);box-shadow:inset 0 1px 0 rgba(180,215,255,.08),0 0 40px -16px rgba(47,123,255,.4)}
+.wf-cap{letter-spacing:.1em}
+.acard{position:relative;overflow:hidden}
+.acard:hover,.acard:focus-visible{border-color:rgba(77,163,255,.4);box-shadow:inset 0 1px 0 rgba(170,205,255,.18),0 22px 50px -22px rgba(0,0,0,.85),0 0 36px -8px rgba(47,123,255,.3)}
+.acard h3{letter-spacing:-.01em}
+.acard .more{font-family:var(--mono);font-size:.82rem;letter-spacing:.04em}
+.sdrlink h3{letter-spacing:-.01em}
+.article h1{letter-spacing:-.03em}
