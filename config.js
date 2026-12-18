@@ -11,7 +11,8 @@ window.CFG = {
   REGION_FR: "Belgique · Province",
   REGION_EN: "Belgium · Province",
   WX_LABEL: "QTH",                // nom affiché pour la température (ville ou région). "" pour la masquer
-  EMAIL: "vous@example.com",      // adresse qui reçoit les formulaires (FormSubmit)
+  EMAIL: "vous@example.com",      // votre adresse de contact (lien e-mail et mentions légales)
+  WEB3FORMS_KEY: "VOTRE_CLE_WEB3FORMS",  // clé d'accès gratuite Web3Forms, liée à l'adresse e-mail qui reçoit les formulaires (voir README, section 5)
   DOMAIN: "votre-pseudo.github.io/votre-depot",   // nom de domaine ou adresse GitHub Pages
   SITE_URL: "https://votre-pseudo.github.io/votre-depot/",  // avec / final
   PAYPAL: "https://www.paypal.me/VotreNom",
@@ -49,9 +50,6 @@ window.CFG = {
   C.REP_OUT_FR = C.REP_OUT.replace('.', ',');
   C.REP_IN_FR = C.REP_IN.replace('.', ',');
   C.CTCSS_FR = C.CTCSS.replace('.', ',');
-  if (!C.AUTORESPONSE) {
-    C.AUTORESPONSE = "Merci pour votre demande de QSL ! Elle est bien reçue et je confirmerai notre QSO dès que possible. QSL papier via le bureau UBA. / Thank you for your QSL request! It has been received and I will confirm our QSO as soon as possible. Paper QSL via the UBA bureau. 73 de " + C.NAME + " " + C.CALL + " - " + C.SITE_URL;
-  }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var g = document.getElementById('gear');
   if (g && C.STATION) {

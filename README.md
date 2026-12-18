@@ -3,7 +3,7 @@
 Modèle de site personnel pour radioamateur ou club, issu du site de **ON5EE** (https://on5ee.be).
 Gratuit, sans publicité, **sans traceur ni cookie**, sans base de données, sans photo. Hébergement gratuit sur **GitHub Pages**.
 
-Contenu : design moderne « IA / console SDR » bleu sur noir, avec un fin liseré dégradé jaune-vert fluo → bleu électrique ; bandeau d'accueil avec votre indicatif en dégradé et une barre de télémétrie en direct (heures UTC et locale, température au QTH, soleil et ligne grise), easter egg « CQ » qui ouvre le formulaire QSL ; bascule **FR/EN** (français par défaut), station, relais, outils (locator, Morse), liens **WebSDR**, température au QTH (Open-Meteo, d'après le locator), tableau des **bandes HF ouvertes** (sans requête tierce depuis le navigateur), **carte QSL interactive + demande d'e-QSL** avec confirmation automatique bilingue, formulaire de contact, bouton de don PayPal, mentions légales, articles APRS et packet radio.
+Contenu : design moderne « IA / console SDR » bleu sur noir, avec un fin liseré dégradé jaune-vert fluo → bleu électrique ; bandeau d'accueil avec votre indicatif en dégradé et une barre de télémétrie en direct (heures UTC et locale, température au QTH, soleil et ligne grise), easter egg « CQ » qui ouvre le formulaire QSL ; bascule **FR/EN** (français par défaut), station, relais, outils (locator, Morse), liens **WebSDR**, température au QTH (Open-Meteo, d'après le locator), tableau des **bandes HF ouvertes** (sans requête tierce depuis le navigateur), **carte QSL interactive + demande d'e-QSL**, formulaire de contact, bouton de don PayPal, mentions légales, articles APRS et packet radio.
 
 > Toutes vos informations se trouvent dans **un seul fichier : `config.js`**. Pas besoin de savoir coder.
 
@@ -38,15 +38,20 @@ Pour supprimer une section (par ex. le relais si vous n'en gérez pas, ou l'anci
 4. Reportez cette adresse dans `config.js` (`SITE_URL` et `DOMAIN`).
 5. Adaptez aussi l'URL dans `robots.txt` et `sitemap.xml` (ces deux fichiers ne lisent pas `config.js`).
 
-### 5. Activer les formulaires (FormSubmit)
-Les formulaires de contact et de QSL utilisent le service gratuit [FormSubmit](https://formsubmit.co), qui envoie les messages à l'adresse `EMAIL` de `config.js`.
-1. Ouvrez votre site en ligne et envoyez-vous **un premier message** via le formulaire de contact (ou de QSL).
-2. FormSubmit vous envoie un e-mail **« Activate Form »** : cliquez sur le lien (regardez aussi dans les courriers indésirables). **Sans cette confirmation, les messages suivants n'arrivent pas.**
-3. C'est tout : les messages suivants arrivent directement dans votre boîte.
+### 5. Activer les formulaires (Web3Forms)
+Les formulaires de contact et de QSL utilisent le service gratuit [Web3Forms](https://web3forms.com/) (250 envois par mois gratuits, sans cookie), qui envoie les messages à l'adresse e-mail avec laquelle vous créez votre clé. Chaque OM utilise **sa propre clé** : ne réutilisez pas celle d'un autre site.
 
-**Réponse automatique QSL.** Si le visiteur indique une adresse e-mail dans le formulaire QSL, FormSubmit lui envoie une confirmation bilingue (FR puis EN), signée avec votre prénom, votre indicatif et l'adresse du site. Le texte est construit automatiquement à partir de `config.js`. Pour le personnaliser, ajoutez une ligne `AUTORESPONSE: "Votre texte…",` dans l'objet `CFG` de `config.js`.
+1. Allez sur https://web3forms.com/ et saisissez l'adresse e-mail qui doit recevoir les messages du site, puis validez.
+2. Web3Forms vous envoie votre **clé d'accès** (*Access Key*) par e-mail (regardez aussi dans les courriers indésirables). Cette clé est publique par nature : elle peut figurer dans le code de la page.
+3. Dans votre dépôt, ouvrez `config.js` avec ✏️ et remplacez `VOTRE_CLE_WEB3FORMS` dans la ligne `WEB3FORMS_KEY: "VOTRE_CLE_WEB3FORMS",` par votre clé, en gardant les guillemets. Cliquez sur **Commit changes…**.
+4. Mettez aussi votre adresse e-mail dans `EMAIL` (utilisée pour le lien e-mail et les mentions légales).
+5. Une fois le site en ligne, envoyez-vous **un message de test** via le formulaire de contact, puis via le formulaire QSL : vous devez arriver sur la page « Merci » et recevoir le message par e-mail. C'est tout, il n'y a pas d'e-mail d'activation à confirmer.
 
-> Si vous changez d'adresse e-mail plus tard, il faudra refaire cette activation.
+Tant que la clé n'est pas renseignée, les formulaires ne peuvent pas envoyer de message.
+
+**Réponse aux visiteurs.** Quand un visiteur indique son adresse e-mail, elle sert d'adresse de réponse : il suffit de cliquer sur « Répondre » dans le message reçu. La confirmation automatique envoyée au visiteur n'est pas incluse (c'est une option payante de Web3Forms).
+
+> Si vous changez d'adresse e-mail, créez une nouvelle clé Web3Forms avec la nouvelle adresse et remplacez-la dans `config.js`.
 
 ### 6. Activer le tableau de propagation (bandes ouvertes)
 Le site peut afficher les conditions HF (jour/nuit) ainsi que les indices SFI, SSN, A, K et X-ray, aux couleurs du thème. Les indices (SFI, SSN, A, K, X-ray) sont chargés **en direct par le navigateur du visiteur** depuis le NOAA SWPC (`services.swpc.noaa.gov`, sans cookie ; l'adresse IP du visiteur est donc transmise à ce service, ce que `mentions-legales.html` indique). Un fichier `propagation.json`, hébergé sur votre site, fournit les conditions par bande (jour/nuit) et sert de repli ; il est mis à jour par GitHub Actions, à partir des données publiques de [N0NBH (hamqsl.com)](https://www.hamqsl.com/solar.html) et du [NOAA SWPC](https://www.swpc.noaa.gov/).
@@ -70,7 +75,7 @@ Sans cette activation, le tableau affiche simplement « Données indisponibles �
 5. Mettez `SITE_URL` et `DOMAIN` à jour dans `config.js`, ainsi que l'URL dans `robots.txt` et `sitemap.xml`.
 
 ### 8. Adapter les mentions légales ⚠️
-Ouvrez `mentions-legales.html` et **relisez-le entièrement** : vous devenez l'éditeur et le responsable du traitement des données (RGPD). Vérifiez le pays, les services utilisés (FormSubmit, PayPal, Open-Meteo, et le tableau de propagation : NOAA SWPC en direct depuis le navigateur du visiteur, et N0NBH / NOAA via GitHub Actions), la source des données du relais (on0.be) et retirez ce qui ne vous concerne pas. Ce modèle n'est pas un avis juridique.
+Ouvrez `mentions-legales.html` et **relisez-le entièrement** : vous devenez l'éditeur et le responsable du traitement des données (RGPD). Vérifiez le pays, les services utilisés (Web3Forms, PayPal, Open-Meteo, et le tableau de propagation : NOAA SWPC en direct depuis le navigateur du visiteur, et N0NBH / NOAA via GitHub Actions), la source des données du relais (on0.be) et retirez ce qui ne vous concerne pas. Ce modèle n'est pas un avis juridique.
 
 ### 9. (Facultatif) Personnaliser le design
 Le site utilise un design sombre « IA / console SDR », bleu sur noir : fond noir profond avec une grille de points discrète, cartes à bordures fines, et un fin **liseré dégradé du jaune-vert fluo au bleu électrique** (en haut de la page, sur la barre de télémétrie, le panneau de propagation, les numéros de section et le survol des cartes). L'**indicatif** du bandeau d'accueil est lui aussi en dégradé jaune fluo → cyan → bleu électrique.
@@ -107,4 +112,4 @@ Les textes des articles sont fournis tels quels ; vérifiez-les et adaptez-les.
 ---
 
 ## English (short)
-Free ham radio website template (FR/EN, no trackers/cookies), with a modern blue-on-black “AI / SDR console” design, a thin neon yellow-green → electric blue trim and a gradient callsign above a live telemetry bar (UTC/local time, QTH temperature, sun). Colours can be tweaked through the CSS variables `--acc`, `--acc2` and `--neon` in `style.css`. Click **Use this template**, edit **`config.js`** on github.com, enable **Settings → Pages** (branch `main`, root), send one message through the form and confirm FormSubmit’s **Activate Form** e-mail. For the HF band-conditions panel, set **Settings → Actions → General** to **Read and write permissions**, then run the **Update HF propagation** workflow once. QSL visitors who leave an e-mail receive a bilingual automatic confirmation built from your name, callsign and site URL. Optional: add a custom domain (A records to GitHub Pages IPs, `www` CNAME) and update `robots.txt` / `sitemap.xml`. **Review the legal notice** (`mentions-legales.html`). MIT licence — please keep the “template by ON5EE” credit.
+Free ham radio website template (FR/EN, no trackers/cookies), with a modern blue-on-black “AI / SDR console” design, a thin neon yellow-green → electric blue trim and a gradient callsign above a live telemetry bar (UTC/local time, QTH temperature, sun). Colours can be tweaked through the CSS variables `--acc`, `--acc2` and `--neon` in `style.css`. Click **Use this template**, edit **`config.js`** on github.com, enable **Settings → Pages** (branch `main`, root), create your free key at https://web3forms.com/ and paste it into `config.js` (`WEB3FORMS_KEY`), then send yourself a test message through the form. For the HF band-conditions panel, set **Settings → Actions → General** to **Read and write permissions**, then run the **Update HF propagation** workflow once. Optional: add a custom domain (A records to GitHub Pages IPs, `www` CNAME) and update `robots.txt` / `sitemap.xml`. **Review the legal notice** (`mentions-legales.html`). MIT licence — please keep the “template by ON5EE” credit.

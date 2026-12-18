@@ -232,21 +232,20 @@ Mode  FM (12K0F3E) + C4FM (System Fusion)</div>
       </span>
     </button>
   </div>
-  <form class="glass card reveal qslform" id="qslform" action="https://formsubmit.co/{{EMAIL}}" method="POST">
+  <form class="glass card reveal qslform" id="qslform" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="{{WEB3FORMS_KEY}}">
+    <input type="hidden" name="from_name" value="Site {{CALL}}">
     <h3 data-en="📻 Confirm a QSO — e-QSL request">📻 Confirmer un QSO — demande d'e-QSL</h3>
     <p class="small" data-en="Fill in your QSO details: the card above updates live. Date and UTC time are filled in automatically (editable).">Remplissez les détails de votre QSO : la carte ci-dessus se met à jour en direct. La date et l'heure UTC sont remplies automatiquement (modifiables).</p>
-    <input type="hidden" name="_subject" id="qslsubj" value="QSL {{CALL}}">
-    <input type="hidden" name="_captcha" value="true">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_next" value="{{SITE_URL}}merci.html">
+    <input type="hidden" name="subject" id="qslsubj" value="QSL {{CALL}}">
+    <input type="hidden" name="redirect" value="{{SITE_URL}}merci.html">
     <input type="hidden" name="type" value="QSL">
-    <input type="hidden" name="_autoresponse" value="{{AUTORESPONSE}}">
-    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="qrow">
       <div><label for="q-call" data-en="Your callsign *">Votre indicatif *</label><input id="q-call" name="indicatif" required maxlength="15" pattern="[A-Za-z0-9\/]{3,15}" autocapitalize="characters" spellcheck="false"></div>
       <div><label for="q-name" data-en="Name">Nom</label><input id="q-name" name="nom" maxlength="60" autocomplete="name"></div>
       <div><label for="q-qth" data-en="QTH / locator">QTH / locator</label><input id="q-qth" name="qth_locator" maxlength="60"></div>
-      <div><label for="q-email" data-en="E-mail (optional, for an automatic confirmation)">E-mail (facultatif, pour une confirmation automatique)</label><input id="q-email" type="email" name="email" autocomplete="email"></div>
+      <div><label for="q-email" data-en="E-mail (optional, so I can reply to you)">E-mail (facultatif, pour pouvoir vous répondre)</label><input id="q-email" type="email" name="email" autocomplete="email"></div>
       <div><label for="q-date" data-en="Date (UTC)">Date (UTC)</label><input id="q-date" type="date" name="date_utc" required></div>
       <div><label for="q-utc" data-en="Time (UTC)">Heure (UTC)</label><input id="q-utc" type="time" name="heure_utc" required></div>
       <div><label for="q-freq" data-en="Band / frequency (MHz)">Bande / fréquence (MHz)</label><input id="q-freq" name="bande_frequence" maxlength="20" placeholder="14.200 / 20m"></div>
@@ -325,12 +324,12 @@ Mode  FM (12K0F3E) + C4FM (System Fusion)</div>
 <section id="contact"><div class="wrap">
   <h2 class="reveal"><span class="n">09 /</span>Contact</h2>
   <p class="lead reveal" data-en="A question, a signal report on the repeater, a QSL request? Write to me using this form.">Une question, un rapport d'écoute sur le relais, une demande de QSL ? Écrivez-moi via ce formulaire.</p>
-  <form class="glass card reveal" action="https://formsubmit.co/{{EMAIL}}" method="POST">
-    <input type="hidden" name="_subject" value="Nouveau message depuis le site {{CALL}}" data-en-value="New message from the {{CALL}} website">
-    <input type="hidden" name="_captcha" value="true">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_next" value="{{SITE_URL}}merci.html">
-    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <form class="glass card reveal" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="{{WEB3FORMS_KEY}}">
+    <input type="hidden" name="from_name" value="Site {{CALL}}">
+    <input type="hidden" name="subject" value="Nouveau message depuis le site {{CALL}}" data-en-value="New message from the {{CALL}} website">
+    <input type="hidden" name="redirect" value="{{SITE_URL}}merci.html">
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="row">
       <div><label for="name" data-en="Name">Nom</label><input id="name" name="name" required autocomplete="name"></div>
       <div><label for="callsign" data-en="Callsign (optional)">Indicatif (facultatif)</label><input id="callsign" name="indicatif"></div>
