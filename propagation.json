@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-26T18:17:00Z",
+  "updated": "2026-12-26T19:17:00Z",
   "source": "N0NBH / NOAA SWPC",
   "sfi": 96,
   "ssn": 49,
   "aindex": 14,
-  "kindex": 0,
-  "xray": "B5.5",
+  "kindex": 1,
+  "xray": "B5.7",
   "bands": {
     "80m-40m": {
-      "day": "good",
+      "day": "fair",
       "night": "good"
     },
     "30m-20m": {
