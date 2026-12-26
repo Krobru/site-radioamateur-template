@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-26T11:17:00Z",
+  "updated": "2026-12-26T12:20:00Z",
   "source": "N0NBH / NOAA SWPC",
   "sfi": 96,
   "ssn": 49,
   "aindex": 14,
   "kindex": 1,
-  "xray": "C1.7",
+  "xray": "B6.2",
   "bands": {
     "80m-40m": {
       "day": "fair",
